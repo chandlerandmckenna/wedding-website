@@ -205,7 +205,32 @@ function fillIn(sheet, index, row, id) {
 }
 
 function lookup(id) {
-  return describe(findRow(id));
+  var hit = findRow(id);
+  return describe(hit && syncHousehold(hit, id));
+}
+
+// On sign-in, catch up with changes made to the guest list since the guest's
+// row was made: a plus one added later, or a new Household label. Their rows
+// get the list's current label and anyone missing gets a row.
+function syncHousehold(hit, id) {
+  var name = String(hit.row[COLS.name]);
+  var home = household(id, isPlusOne(name) ? "" : name);
+  if (!home) return hit;
+  var sheet = guests(), rows = sheet.getDataRange().getValues();
+  home.members.forEach(function (m) {
+    for (var i = 1; i < rows.length; i++) {
+      var same = (m.phone && digits(rows[i][COLS.phone]) === m.phone) ||
+        (!m.plusOne && simple(rows[i][COLS.name]) === simple(m.name)) ||
+        (m.plusOne && rows[i][COLS.plusOne] === m.name);
+      if (same && rows[i][COLS.household] !== home.key) {
+        sheet.getRange(i + 1, COLS.household + 1).setValue(home.key);
+        rows[i][COLS.household] = home.key;
+      }
+    }
+  });
+  householdRows(sheet, home);
+  var row = sheet.getRange(hit.index, 1, 1, rows[0].length).getValues()[0];
+  return { index: hit.index, row: row };
 }
 
 function describe(hit) {
