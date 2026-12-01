@@ -235,6 +235,7 @@ input:focus { border-color: var(--cobalt); outline: none; box-shadow: 0 0 0 3px 
 .book.arriving .hero-text > :nth-child(3) { --n: 2; }
 .book.arriving .hero-text > :nth-child(4) { --n: 3; }
 .book.arriving .hero-text > :nth-child(5) { --n: 4; }
+.book.arriving .hero-text > :nth-child(6) { --n: 5; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
 @keyframes fade-in { from { opacity: 0; } }
 
