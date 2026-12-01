@@ -262,7 +262,8 @@
         el.className = "feel-person";
         // A plus one is "Your plus one" until the guest gives their name.
         var label = m.plusOne && !m.named ? "Your plus one" : String(m.name).split(" ")[0];
-        el.innerHTML = '<p class="feel-who" id="feel-who-' + i + '">' + window.esc(label) + "</p>";
+        el.innerHTML = (m.plusOne ? '<p class="feel-invite">We would love for you to celebrate our special day with your special person, and are inviting you to bring a Plus One.</p>' : "") +
+          '<p class="feel-who" id="feel-who-' + i + '">' + window.esc(label) + "</p>";
         var nameInput = null;
         if (m.plusOne) {
           var field = document.createElement("div");

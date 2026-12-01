@@ -150,8 +150,15 @@ window.PAGES = [
   };
 
   // "Angi & Kevin" for a household from the guest list, else the first name.
+  // A guest invited with a plus one is "Ethan +1" until they give the plus
+  // one's name, then "Ethan & Jane".
   window.firstName = function (guest) {
-    return guest.first || String(guest.name || "").split(/[ &]/)[0];
+    var first = guest.first || String(guest.name || "").split(/[ &]/)[0];
+    (guest.household || []).forEach(function (m) {
+      if (!m.plusOne) return;
+      first += m.named ? " & " + String(m.name).trim().split(" ")[0] : " +1";
+    });
+    return first;
   };
 
   // A household (couples, families) lists everyone in it, the signed-in guest

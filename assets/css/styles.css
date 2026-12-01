@@ -641,6 +641,7 @@ html.paged .gallery:not(.fanned) figure:last-child { transform: translateX(calc(
 .has-choice .feel[aria-checked="false"]:hover { opacity: 1; }
 /* a household: each person's name over their own choices */
 .feel-person + .feel-person { margin-top: 18px; }
+.feel-invite { margin: 6px auto 14px; max-width: 34ch; text-align: center; font-family: var(--italic); font-style: italic; font-size: 1.15rem; line-height: 1.45; color: var(--cobalt); }
 .feel-who { margin: 0 0 8px; font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cobalt); }
 .feel-person .feel-options { gap: 8px; }
 .feel-person .feel { min-height: 50px; gap: 12px; padding: 6px 16px 6px 8px; }
