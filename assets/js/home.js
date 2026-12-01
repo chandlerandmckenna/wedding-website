@@ -683,3 +683,14 @@
     }).catch(function () { /* keep what we have */ });
   }
 })();
+
+// Title page: "Think you can make it?" glides down to the gut-feeling ticket,
+// the same as the header's pill.
+(function () {
+  var btn = document.getElementById("hero-feel");
+  if (btn) btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (e.detail) btn.blur();
+    window.goToFeeling(true);
+  });
+})();
